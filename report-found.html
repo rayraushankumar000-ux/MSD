@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Report Found Item - Lost & Found Pro</title>
+  <link rel="stylesheet" href="professional.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="king.html" class="nav-brand">
+        <i class="fas fa-search-location"></i>
+        Lost & Found Pro
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Dashboard</a></li>
+        <li><a href="report-lost.html" class="nav-link">Report Lost</a></li>
+        <li><a href="report-found.html" class="nav-link active">Report Found</a></li>
+        <li><a href="login.html" class="nav-link">Login</a></li>
+        
+        <li><a href="king.html" class="nav-link">Home</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="form-container">
+    <div class="page-header">
+      <h1 class="page-title">Report Found Item</h1>
+      <p class="page-subtitle">Help reunite lost items with their rightful owners</p>
+    </div>
+
+    <div class="form-grid">
+      <!-- Form Card -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">
+            <i class="fas fa-box"></i>
+            Found Item Details
+          </h3>
+          <p class="card-subtitle">Please provide details about the item you found</p>
+        </div>
+
+        <form action="index.html" method="POST" class="form-content" id="foundForm">
+          <div class="form-group">
+            <label class="form-label" for="itemName">Item Name *</label>
+            <input type="text" id="itemName" name="itemName" class="form-input" placeholder="e.g., iPhone 13, Wallet, Keys" required />
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="category">Category *</label>
+            <select id="category" name="category" class="form-input" required>
+              <option value="">Select category</option>
+              <option value="electronics">Electronics</option>
+              <option value="wallet">Wallet/Purse</option>
+              <option value="keys">Keys</option>
+              <option value="jewelry">Jewelry</option>
+              <option value="documents">Documents</option>
+              <option value="clothing">Clothing</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="locationFound">Location Found *</label>
+            <input type="text" id="locationFound" name="locationFound" class="form-input" placeholder="e.g., Central Park, Metro Station" required />
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="dateFound">Date Found *</label>
+            <input type="date" id="dateFound" name="dateFound" class="form-input" required />
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="description">Description *</label>
+            <textarea id="description" name="description" class="form-input" rows="4" placeholder="Describe the item in detail" required></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="estimatedValue">Estimated Value</label>
+            <input type="number" id="estimatedValue" name="estimatedValue" class="form-input" placeholder="Approximate value in $" />
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="photoUpload">Upload Photo</label>
+            <input type="file" id="photoUpload" name="photoUpload" class="form-input" accept="image/*" />
+          </div>
+
+          <button type="button" class="btn btn-outline add-field-btn" data-form="foundForm">
+            <i class="fas fa-plus"></i>
+            Add Extra Detail
+          </button>
+        </form>
+      </div>
+
+      <!-- Contact Information Card -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">
+            <i class="fas fa-user"></i>
+            Finder Information
+          </h3>
+          <p class="card-subtitle">How can we contact you about this found item?</p>
+        </div>
+        
+        <form action="index.html" method="POST" class="form-content">
+          <div class="form-group">
+            <label class="form-label" for="finderName">Finder's Name *</label>
+            <input type="text" id="finderName" name="finderName" class="form-input" placeholder="Full name" required />
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="finderEmail">Finder's Email *</label>
+            <input type="email" id="finderEmail" name="finderEmail" class="form-input" placeholder="finder.email@example.com" required />
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="finderPhone">Finder's Phone Number *</label>
+            <input type="tel" id="finderPhone" name="finderPhone" class="form-input" placeholder="+1 (555) 123-4567" required />
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="preferredContact">Preferred Contact Method</label>
+            <select id="preferredContact" name="preferredContact" class="form-input">
+              <option value="email">Email</option>
+              <option value="phone">Phone</option>
+              <option value="both">Both</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" required />
+              I agree to the terms and conditions
+            </label>
+          </div>
+          
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-paper-plane"></i>
+            Submit Found Item Report
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

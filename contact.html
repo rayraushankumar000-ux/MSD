@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #e66465, #9198e5);
+    }
+
+    .contact-section {
+      padding: 100px ;
+      color: #fff;
+      text-align: center;
+      position: relative;
+      background: url('king.jpg') no-repeat center center/cover;
+    }
+
+    .contact-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 2;
+    }
+
+    .contact-section .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact-section .display-4 {
+      font-size: 3em;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      animation: text-glow 2s infinite alternate;
+    }
+
+    .contact-section .lead {
+      font-size: 1.2em;
+      margin-bottom: 40px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-card {
+      background-color: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      border-image: linear-gradient(45deg, #f3ec78, #af4261, #4fd1c5, #a6c1ee);
+      border-image-slice: 1;
+      animation: border-rotate 6s linear infinite;
+
+      /* 🔽 new lines to shrink the card */
+      max-width: 400px;
+      margin: auto;
+    }
+
+    @keyframes border-rotate {
+      0% {
+        border-image: linear-gradient(45deg, #f3ec78, #af4261, #4fd1c5, #a6c1ee);
+      }
+      25% {
+        border-image: linear-gradient(45deg, #af4261, #4fd1c5, #a6c1ee, #f3ec78);
+      }
+      50% {
+        border-image: linear-gradient(45deg, #4fd1c5, #a6c1ee, #f3ec78, #af4261);
+      }
+      75% {
+        border-image: linear-gradient(45deg, #a6c1ee, #f3ec78, #af4261, #4fd1c5);
+      }
+      100% {
+        border-image: linear-gradient(45deg, #f3ec78, #af4261, #4fd1c5, #a6c1ee);
+      }
+    }
+
+    .contact-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .contact-card label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #333;
+    }
+
+    .contact-card .form-control {
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-card .btn {
+      font-size: 1.2rem;
+      padding: 10px 20px;
+      border-radius: 4px;
+      transition: background-color 0.3s, transform 0.3s;
+    }
+
+    .contact-card .btn-primary {
+      background-color: #007bff;
+      border: none;
+    }
+
+    .contact-card .btn-primary:hover {
+      background-color: #0056b3;
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <a class="navbar-brand" href="#">Lost and Found</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+        <li class="nav-item active">
+          <a class="nav-link" href="contact.html">Contact Us<span class="sr-only">(current)</span></a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <div class="container">
+      <h1 class="display-4 text-center"><i class="fas fa-envelope"></i> Feedback</h1>
+      <p class="lead text-center">Feel free to reach out to us for any query</p>
+      <div class="row justify-content-center">
+        <div class="contact-card shadow-lg p-3 mb-5 rounded">
+          <form id="contactform">
+            <div class="form-group">
+              <label for="username"><i class="fas fa-user"></i> Your Name</label>
+              <input type="text" class="form-control" id="username" required>
+            </div>
+            <div class="form-group">
+              <label for="useremail"><i class="fas fa-envelope"></i> Your Email</label>
+              <input type="email" class="form-control" id="useremail" required>
+            </div>
+            <div class="form-group">
+              <label for="usermessage"><i class="fas fa-comment"></i> Your Message</label>
+              <textarea class="form-control" id="usermessage" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-paper-plane"></i> Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

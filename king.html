@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost and Found Portal</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<style>
+    body {
+        font-family: 'Roboto', sans-serif;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(to right, #e66465, #9198e5);
+    }
+    .hero-section {
+        padding: 150px 0;
+        color: #fff;
+        text-align: center;
+        position: relative;
+        background: url('king.jpg') no-repeat center;
+        background-size: cover;
+        animation: fadeIn 2s ease-in;
+    }
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1;
+    }
+    .hero-section .container {
+        position: relative;
+        z-index: 2;
+    }
+    .hero-section h1 {
+        font-size: 4em;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        animation: slideInFromTop 1s ease-out;
+    }
+    .hero-section p {
+        font-size: 1.5em;
+        margin-bottom: 40px;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        animation: slideInFromBottom 1s ease-out 0.5s both;
+    }
+    .search-section {
+        padding: 50px 0;
+        background: rgba(255, 255, 255, 0.9);
+        animation: fadeInUp 1s ease-out 1s both;
+    }
+    .search-section .form-control {
+        border-radius: 25px;
+        padding: 15px;
+        font-size: 1.2em;
+    }
+    .search-section .btn {
+        border-radius: 25px;
+        padding: 15px 30px;
+        font-size: 1.2em;
+        background: linear-gradient(45deg, #007bff, #0056b3);
+        border: none;
+        transition: transform 0.3s;
+    }
+    .search-section .btn:hover {
+        transform: scale(1.05);
+    }
+    .categories-section {
+        padding: 50px 0;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(240, 240, 240, 0.9));
+        animation: fadeInUp 1s ease-out 1.5s both;
+    }
+    .categories-section h2 {
+        text-align: center;
+        margin-bottom: 40px;
+        color: #333;
+        font-size: 2.5em;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    }
+    .category-card {
+        text-align: center;
+        padding: 30px;
+        background: linear-gradient(145deg, #ffffff, #f0f0f0);
+        border-radius: 15px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        transition: all 0.4s ease;
+        animation: zoomIn 1s ease-out;
+        margin-bottom: 30px;
+        position: relative;
+        overflow: hidden;
+        border: 2px solid transparent;
+        background-clip: padding-box;
+    }
+    .category-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, #007bff, #0056b3, #007bff);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        z-index: -1;
+    }
+    .category-card:hover {
+        transform: translateY(-15px) rotateX(5deg) rotateY(5deg);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        border-color: #007bff;
+    }
+    .category-card:hover::before {
+        opacity: 0.1;
+    }
+    .category-card img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        margin-bottom: 20px;
+        transition: transform 0.4s ease;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    .category-card:hover img {
+        transform: scale(1.1) rotate(10deg);
+    }
+    .category-card i {
+        color: #007bff;
+        margin-bottom: 15px;
+        font-size: 3em;
+        transition: color 0.4s ease;
+    }
+    .category-card:hover i {
+        color: #0056b3;
+    }
+    .category-card h5 {
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 10px;
+        transition: color 0.4s ease;
+    }
+    .category-card:hover h5 {
+        color: #007bff;
+    }
+    .category-card p {
+        color: #666;
+        transition: color 0.4s ease;
+    }
+    .category-card:hover p {
+        color: #333;
+    }
+    .featured-section {
+        padding: 50px 0;
+        background: #f8f9fa;
+        animation: fadeInUp 1s ease-out 2.5s both;
+    }
+    .featured-section h2 {
+        text-align: center;
+        margin-bottom: 40px;
+        color: #333;
+    }
+    .card {
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+        animation: zoomIn 1s ease-out;
+    }
+    .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+    .quick-links {
+        padding: 50px 0;
+        background: rgba(255, 255, 255, 0.9);
+        text-align: center;
+        animation: fadeInUp 1s ease-out 3s both;
+    }
+    .quick-links .btn {
+        margin: 10px;
+        padding: 15px 30px;
+        font-size: 1.2em;
+        border-radius: 25px;
+        transition: transform 0.3s;
+    }
+    .quick-links .btn:hover {
+        transform: scale(1.05);
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @keyframes slideInFromTop {
+        from { transform: translateY(-50px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes slideInFromBottom {
+        from { transform: translateY(50px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes fadeInUp {
+        from { transform: translateY(30px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes zoomIn {
+        from { transform: scale(0.9); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+    .how-it-works-section {
+        padding: 50px 0;
+        background: linear-gradient(135deg, rgba(240, 240, 240, 0.9), rgba(255, 255, 255, 0.9));
+        animation: fadeInUp 1s ease-out 2s both;
+    }
+    .how-it-works-section h2 {
+        text-align: center;
+        margin-bottom: 40px;
+        color: #333;
+        font-size: 2.5em;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    }
+    .step-card {
+        text-align: center;
+        padding: 30px;
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        transition: all 0.4s ease;
+        animation: zoomIn 1s ease-out;
+        margin-bottom: 30px;
+        position: relative;
+        overflow: hidden;
+    }
+    .step-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, #28a745, #20c997, #28a745);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        z-index: -1;
+    }
+    .step-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+    .step-card:hover::before {
+        opacity: 0.1;
+    }
+    .step-number {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(45deg, #007bff, #0056b3);
+        color: #fff;
+        font-size: 1.5em;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        transition: transform 0.4s ease;
+    }
+    .step-card:hover .step-number {
+        transform: scale(1.1);
+    }
+    .step-card i {
+        color: #007bff;
+        margin-bottom: 15px;
+        font-size: 3em;
+        transition: color 0.4s ease;
+    }
+    .step-card:hover i {
+        color: #0056b3;
+    }
+    .step-card h5 {
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 10px;
+        transition: color 0.4s ease;
+    }
+    .step-card:hover h5 {
+        color: #007bff;
+    }
+    .step-card p {
+        color: #666;
+        transition: color 0.4s ease;
+    }
+    .step-card:hover p {
+        color: #333;
+    }
+    .latest-updates-section {
+        padding: 50px 0;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(240, 240, 240, 0.9));
+        animation: fadeInUp 1s ease-out 3.5s both;
+    }
+    .latest-updates-section h2 {
+        text-align: center;
+        margin-bottom: 40px;
+        color: #333;
+        font-size: 2.5em;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    }
+    .update-card {
+        text-align: center;
+        padding: 30px;
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        transition: all 0.4s ease;
+        animation: zoomIn 1s ease-out;
+        margin-bottom: 30px;
+        position: relative;
+        overflow: hidden;
+    }
+    .update-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, #17a2b8, #138496, #17a2b8);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        z-index: -1;
+    }
+    .update-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+    .update-card:hover::before {
+        opacity: 0.1;
+    }
+    .update-card i {
+        color: #007bff;
+        margin-bottom: 15px;
+        font-size: 3em;
+        transition: color 0.4s ease;
+    }
+    .update-card:hover i {
+        color: #0056b3;
+    }
+    .update-card h5 {
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 10px;
+        transition: color 0.4s ease;
+    }
+    .update-card:hover h5 {
+        color: #007bff;
+    }
+    .update-card p {
+        color: #666;
+        transition: color 0.4s ease;
+    }
+    .update-card:hover p {
+        color: #333;
+    }
+    .update-card small {
+        color: #999;
+        transition: color 0.4s ease;
+    }
+    .update-card:hover small {
+        color: #666;
+    }
+</style>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand" href="#">Lost and Found</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item active">
+                    <a class="nav-link" href="king.html">Home <span class="sr-only">(current)</span></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">Contact Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="about.html">About</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1><i class="fas fa-search"></i> Lost & Found Hub</h1>
+            <p>Where lost items find their way home..</p>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <form class="form-inline justify-content-center">
+                        <input class="form-control mr-2" type="search" placeholder="Enter item name to search..." aria-label="Search">
+                        <button class="btn btn-primary" type="submit"><i class="fas fa-search"></i> Search</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="text-center">Categories</h2>
+            <div class="row">
+                <div class="col-md-4 col-sm-6">
+                    <div class="category-card">
+                        <img src="http://pngimg.com/uploads/smartphone/smartphone_PNG8501.png" alt="Electronics">
+                        <h5>Electronics</h5>
+                        <p>Phones, laptops, chargers, etc.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="category-card">
+                        <img src="https://m.media-amazon.com/images/I/71xTXV0aSIL._SL1500_.jpg" alt="Clothing">
+            
+                        <h5>Clothing</h5>
+                        <p>Shirts, jackets, hats, etc.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="category-card">
+                        <img src="https://tse1.mm.bing.net/th/id/OIP.Jjmy93gcAyWtHKzYwYj5bwHaFn?pid=Api&P=0&h=180" alt="Documents">
+                    
+                        <h5>Documents</h5>
+                        <p>ID cards, passports, certificates, etc.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="category-card">
+                        <img src="data:image/webp;base64,UklGRhYdAABXRUJQVlA4IAodAADwdwCdASp9AQ4BPp1Mn0wlpCK1pjmIsrATiWNu4WyjMU6nkucCY/uyzRaZc0rzT48R7rSbsrKTsu+iXnIekvzK+dd6Zf9N6bHUib0L/c8kYah/u/CnyC+6/3rz9MzfaLqNfN/x7jv5MvI7UI/L/6T54sAlwR4A8y/7vzZ8QLzC75mgF+rfR40DfXvsH+XV7LPRs/c4drd8mssqrFC2VVihbKqxQtlVYl1JdihbKqxQtlVYoV/S6cGP4HFSDyWhbKqwl1HLOaDD5lN2/o7BXicJ37jO1UR81llVYoJPYECW5OMJw8+u9sv5Yj6dEtWRSUzI27CLHgJwwGzTG2NBSv8F4tLdAKQ3vYLoHCoqzE6JKYcv5dwFW1ziA8a5MIeO6y1GYVre957EEUhJaDjMNMSb1HC9M3WYHxqS9hs/oWe1vo3ccojJqqZjEzUc8cUdz/JOqEL5cODkrgT/VeW9QzmvotTgrCUebZjuz7J2hGdo6cdUYudfdwWFax9Sm3dTrDgWjolLT+aoSavyax4Wk5Y6mFq0GoHqKMiqCgRqZwR0aCLNpTuF9h70KsIcbzvE8AYaNnk2iWsjw2tSQWZJRQpcZt6jOXxMpXaqlOByBttlKY8OGl1ESB23ne4hd7BErNbgCzNSLRtnWxYytFsqYYAqHRNj/M7hNqCrb0eZq05e+FZGBpmLmTfFFDQwLbivM+IiOCzCQiGIpDODWL8lZ73L0EdJmtSvbN1owPyEYDtMKrFqaSzwgvP8esNnJVFShsEhYCkxcoaxoJvy11wVdzipB422tnO2ptBWYUG6ZzHMEF/mCCOHIJ0ZD+4iK2JOfws3nBnnH0hqEE9K7+37qi1DaC90AXvUpy76X92YGi5WcWcy3OT3OLkcEwJFsqrFC11EJtyCeKStRkdzTEowLBKbQz02+lxwopJetDU3iVhQMCmmk5R7PG406qB3sr+ZCYkHnmg/3p2iHHSDq/3qpgp2uSYoWyqsUF1rkalwcBsPOUf/eLvFzealHd80tFDsO1OKsPQfMII26DZvwywU0+SN1xZbL4fiOfKmdK/EQvjsqQeVNVIfOKruEGo2IiiqFRBelFqhN1CWOoBp7RS/bW37cT6qFFmubtL2MQtguUm/EuNcdlwHEL1SbwVt5G0fz32qRmU/On0PosYif29lk34UhJOpyoni0KlpdtRcNZUg8loLrnCfudm9+7wnfezrv3evefenqtW6OY8WZ6UhWT8s//XNH3AdaHH29KHxdq9XD6RaFsqqDublxC73l1A7nDqo1dZyPaxgAAD+/j+gAABClrhu+5pYBvo1t5J85Ej4XDNeIVLJBlFh3oRyRTEmhkfq6t6hwuMynbf9emfWpZCH9pYu2QwYsuK6T3kflKo6B1Mu81EpJPl4Ejz1+y19TwNFT63fuhO/xwpbRT2yDBE61NZNyWGGwC3zAP7Y/sdcSKtcewyGsni9VJ+C57ahvwrnHFSUD2eubw5QlJQKZaiPidRGt1sjAXK63wGIAfhkO3o+MkXYE4kNZArsXWapphQNVoU0ZVCVst6FoHJeLn4GeHij8tpU8fe4bxtv6utFgrgNx6nh7NntDsC5DJuLZfglh/HSjvBE3tlV1DJ1SWomfMFdfHqULJ4aM9QkFStCzK04S7MWDB6GsN2xtpyI0I4yPPckojMqbY4lmF936jM5sgo1yRDgX2pN4QW9RI2Tpjc4jRMiIrDLahDod1uE16N1Q2MD48fF7KoKchLj7dhgs2sIySTG4mKg7lbpvWs1ABe+X2KvexTJyqNTKum8F2cQDLzrTVsqOahHSeo0DVcjjQ9/zkeHJDaKKHoQGv9TpkKYeEWx8XV8DphU5t6XC8amoxcR1TSSA1B986hqeitlOHVR+SHaPm845atD7SI4AVWKOVisiV9FBFzJlJahJp9AVXBJi0bcpPZSHAZcN3//pu9vC3tamk3TdIxNyduQsqzRjBynn+j4EmYHcB6GruMKhwpklmztmQnMDrbRxFZpqxOcdGknD7VCtLEEkR96eDSHoKFQdaLzMMVfsArBsHaUQUlgP9XZTNDT5GxITy7kmHhftLO7VHBxBTbZ0iBMriJdQSzZV3RBLSsutMG5hloMiw90tvfp/1Dln4EDf+pPh9ih8uIzV+yKFIu9WRdP9SBW5WQI4L6gWxMct2edDmzO9zFxyx/O20NLY3/nph0qNH+oiFIgETYDVpmxPO80MyOZb2ZsmxuewrhkAfZH4gPUSifXcZrvdTXjPPwg1f4WfdzX3OeV2BfuTa6184fPHxXapDzBtkoPHvz5svIWRv05FA3Ne52TEGqAgNJNmyEkPVm/OCHMYUskKooTL8Cslrt24khodHi0DnpSkAUD7YF3UJX5e1SvjxxNhwmRAAGn+vM3hmDFau5iE+8aXwhLG6g1BZpaB2UF65mFgfgBHVKdLGxReRT0tC1jt8+9BrJHIL3XgOgiwaymYC51AKUrp+3irjxBnh6ehiG4JjSGogS1TtvD33vvVWPgxAEG89Dz3xjTCI80FUfvUY+qYL6wTtTJSiX/wsx9+nBYSbhAqFwQZCSgRJNnJkq4q/5fYBgJTJ3oFS3VWL4fHigfJiNktTlN0C4dZT21JlIWv1B+MZpttIOha2rT87vtx7IPqmhHsnrO4OyzTWvNkEbDNLI9OjFsnqfRXdIYnH7xV1+6RBdVveQ8y8r5yTLoNCJechQi5V3O26ND2KYhzEAL8q+jDw8Cj6EY2i9EDPWBkd7QOpuu6sr4KrZswzQITy9pJB56NQqRNNr+F/uhiTtm05QAh9XiJJyS9ALqqppRTTPeWYhPea7L99HBIVbuxKjqo+KHHT0hohYMQ7yULtUQksqP9Jv88HiYwZBJDPbSea7EEaVljFFH+acbMlaSYqyDidDoD62YuGAJGHz9f+SVlYHGrBTiEPFCGZ4kybbWUj5KzqEEoxRdbOORHkBIczPWmB0Hd4i3qjjf5z73iBbTyknEeBNhYJAi7HvUxvW78lSIYHfPKIWO1kIisZ/0Fxeso85t6Eq6wcREABVhcdic201gMVDlJt4GyFTteHL+OsNaEgL8jl8KI05H1hWMembK4bKtz38mTi1ffcGqCHERepU0ZBYHJ7CTwnwqQ0zer/BNd5xNr4llfZvsbVAjVa3pkh+XfnPRnHdfnJBwP7mlKpndAN3Bv27DW2I2O66oZr8YSscithj+BFpVTdoqUUUqqpkBxedLKoHuEzTwjvoz01CvthxSv1hOFRyfqwkOqNM5rJ970Dxq5YDNbgHwAKbwNnWXbt+pYrHoi5bwgO9dRmivRqAAPp7GwVQgIGivOLbIIkFoXtPgBwCVe+A/uF+vUI7KlIiO31E4MonFlhPZp0g0+owUxH9JKfN1TX3rEwdB9q60SeFMOSw+syxla3J7wMqDuVYko3rNdtXFTX/paZ/OfModdNuR7bjRhnN+QSpIrSztHuzat26bvP8JeRDOK+O9NOVIDNTpcpPnqCGUTNUa9KnHszR8m7Ja6EmaKsRWgi9Q4llsgY3acTJPLGW9hVpA8f2EtSeu1FJxdqb3vesPtbfNAm8QX5haeNV00gQd9J8BqL5Od83NQcFjQjkSqwVIePPAsvETjCjRvDlxlVj2bt9oQ2G4d8W8xtfsWudcl95aAi39jGKzn0NuwSLmzJYyTfTPjUb+RjZ3RPE5o1eMr9vY/nni7PJForaswLB6LoY9cYycqbznlfmWahlBIOEG/ao8zG7qZkLV5PNkz+w0JYGoFNerddLg1VTSIkdOWUmIMEfGYNtTUaQxrGN1sdf9jQwIpsQIwiSEOBFtq6PgoLA6oLniqh5OX4kogmB9pkkzfDCauEFkLZsuQXTjst6o6QpUn3oSpdh/czZuxrJGPCC4El8QRtZ6guvKCktqx4KPkHwXmsP1DY0VfqD66xmkjpA4A+65aQgciIHhoOMe7aZhyfL0onYIBdp/nbl/Be+HI4R1H2Ah3XRvgqiET327aHsjv7KkgaF7XHkSb99nWj9JmbWxy6WhILZUJ0KYezdLkS4bix3468bzJ1ByA4Dk/l1TwTx8szqkiAi/vSs2gdLStbHH739HRFp/GDXBAe4DUmLUkqJ33Nmyzq+G3XKoRJF5WsBcTKW4FHn5Ta1LlOBbsEIyCY/RXn/zRtBdyP3SikQjqwjISquHZauekt8/5WLGqsfy7mJ6u+aOZA0w8SWdeEQXRoNt2pBWqPey8tMXnVbUupbEGqCd/MlmrfwoTYEDyzcn044Vw8kHkzYRSP09ki/vB48/ieRzgJtpG3XISjwyBQz2eM6Ja5Z0t7kqI/7mbaZ4pgUJnENFXXMEiIS66k17jpHreJmrbg9wYvM3tXtn5uzZXK1wpxEoT5FX8pmI0oguPlkvHnpB3kF7DBGZwt071yvLeXtyzt37JqDQMCOWzXgwrjMtChKJJagv5sE+UgIpmBniGA5OInXDnuR/zCM9VXNcpskhe5Ty9Ij8O8YNbMuBcjTUiTIK+Dotk7YVr0MpIDNcBsl67Eqhz1ANty8NBNjPiHuy5k6RnoTCXeWp6YOj8Qew4XIZ1v4gTbPA04A6gnCaqs2aOcOjufvjmqfW9SytjTGUNIqleazNoFQDa+ZlJZlUHCOuaUvlaZGmrzI+gmObOGBvH3TYiVVi/xokj9YSyxe2tIagdwGTlVGb9Lvax1NZMpqyPcaw1oQzgj/m5oBJ+tu7cG5PLkNMir1BrLMnhd+p0RrUO/03dt5nGD3ecAG7yocZipk8Tfdoj77GLMehaxMDBj+TMiFL3UtvZskXCpepGKIKab8yhElinY7j5PAs5TCRukDFFPDgonzXtigMXkVqAH2FzUOpCk6UwMkdJZ+s0HZgvMHfO4GQIwtapcfS0r0SrH/XFR5WfjbPCazzquMgtMK9uXhF+vEz4YhHiLvbAdqHJwV4ctSXjUGShCLepGPdlrxKqQcNpxJ/B986/81/oPprmffYfPQBsA9I4gAkhF+i/m7FYbmn9OO+mv5/YCJlDSr/rUpzbzYg3KO63e8ElZ/Ohz1vmdDhpFxNzdWsHI34hqJ5VDcJGBeqloEOyQLrg/95xgjk2TmU+pgwCzfE8IyNnlg8qy5xNBIenICbpfDLK8rbpJ5/eKclWfjZop01uArFqAQ7W3/pMR7tDVd34kXwldaFD/i9gtnCeRxFseI+TvwaBcrBA21phBJ/Sv0LHEW9L85JlEDdcA6EBHaWHKoXHqdRzrbnJ97lyiN6tWvxrqmgKLQjnIJDKywjuSVd0bSueL3ZyaVPZ4YHhzxInozDnJCdyQFAg7hHh3E479NGxAMMEbrsEvdCRntHrIRyX1JRq89lZOGGbuWrK4IIB3v7uUDTrcHI2kjDfhnX3uzK5SjTYsUlqSIr0cKpiDo/L1ICxVjIC85GLmo12NVRPD+owgzot+q3dhjVe0SQ0KLeJYLFGkpQNigDrMQQuDDy/zozlgt15JIjbct4rVCyjt+Cz19VtvzTe5DlRBVOQxHhd81IgaW0laZbW5U5xAF4lu1PYvs0bm7DetUwZMvX0yG2e0wcKbAm0OnIuxRhFVwqntgvmofKhUTn/ivGB6YMohPmNS6VyrQMPVyK4HA8M7dA2CqWH+DD+YZrL0/PSoV4JiIWnIk8rCzwzYUFGBw5ZQbD20t1PUPGCOMs0oIBB30G23SqfkM+qukdNd/AnPaYV94rbhL5Z+4O6ePTpJyoXfrv4jd0KthAGA8tp4IYyhwmnfsXhpGuD8hvUUV+8TYvTgYy0oITUsH3tv7loAWgeW6+ocD7dqkXrhiedi2AY8JylwcPcjBscxYMt36I2jQ40GnbuSStTB6EdMO4Zgte/JnA+YbJMLx8f/xitLCyYQT386ndLbC/qvXPM8PZri4MtiUlRrUhds/AVbNZZuI7eIYPfrEa6t5Mx0gp0T2Vv7gYqXIqiJ+eVurkg0HK5A05VfAkojeF17L2qXS+td0KOhHPIc56zZGNiE6x/IIF3h8dRGaBFL2uKj9ygi3d8hEeOvbfLL1MxIVACWgyixhbvMVBYkeDupln7dDS+DYXLf+KlllIxKFkEPt35iktiGcGYefqI/n0veULpw2t1SErokkvyhix5mzplrG4FzLs6Dn+Vxb3BVs4tRSTpbl1sVYNhsfRiYvm5rN7JuLDCUMf3gDdde49rvr7OpgKLZBc04xe/+8+hRmR604UjVzfYPipafxfY1pMpULZrmAzNAc4CQazEjLdNNbOlGmke0PdwIN54TipB3itVxuJexC7EBhRPInL4o+2IXgvRfVjVEQ2GMl/kO2IZYNKyMkNCwGDBU5135HLkuOziVdjeeILjgQJSYAXVztiNUzJfF9WGnH7/oydsdSxplspE+kbLvyN7nRCZstNQ+D+9kiAImPAQSMBqIzOAl7aB+q94cEGHLnNi72cXAt5rwhzyL9YocDgls/G019xurg5pn2mGVoYkQAVCNi2z46bnZX1m4PDa4PEaCMfe9AsFjXKtfgUICqBps41Hdvbe8vsMzvqPeIHTBeGgHj+eBfVr48q+wMrFKWv0u83sZ2HfT8jA9pwVeiLcLnUNNR9SQI9n77iopyJBTdB9kITkApVkM3IEPKlzgZARNzKs/ZRigiRhCaqf2R4sqWneqbkIeUbNkl/kMp7OZefhlU5QNGdk9eCnJMnNuITQkgD4Bj6VVRuiNI0iZY8lcGPmJ1HYBe2di5ahiKnJwAOop0ykXTIYE+llyK4lmmsF72XXibwZXU4JwF1Sawb5EiL/rpHM13UihH4+hDmVIejbtXvlmyvFz2tAteLiSgxKzLrtQa4P3JyZaBdMbglyMbumyPTKBW/wojeVo0GKFUsIhCBHhO4/lOePCQYlhs5r6OFk8hwpQzF8VL+R9TCLS6AHU4xf9ZDR+dUPd+Knj4BuK51++ugGTFJq1Ft9vceDkqezPAqdec68l9GoMAXG+NxQSm7/VeeA/MVllswfd/98AepOEJ28MKG4Frj+n39HfRyFYaTPXcflfeb4r2NgiVXwnOHL4CPfahwMbs+SE54p4gI2B7h4LohUMgPKNM+WTMCJ8IcDcCajCJbc9e/099AA+lnEAYm5UCE788xH3dbcnPME3Yf3ZtmPRjagIdNGtfnqN1KwdHRrLwOCb4j2QwMKFdung1eyfDlhlAEq4t1xza5WJD95v1/l5yFgV12zQADyGg3Hz4dDwY6/FlmOobEEWCRZlNzg+y7iCP+9VQ312QXMKDwTc0APIAdgRqRswB4w2UAAD9DFnTUujvhOlFvcN/upfIWguC+2YH5d/ijfH2rJ23u6Xe35IX6tXuBe8NK8Yvf+Jrt3N9zsqH6jUGrX0uPBbkV1b3kZ2oa37uGepzhWyn5Exd4o9CifCI2JjNK38kw8YiTpvACXINjwpcz0ZMVuXdasMsN9nZ9Bx5LZYRqVHSYblAU4ZTLBlPE+z2b0xLWFNoWPgpVPV+J+CjkVV8ozZ0V+jAel0QUY0pIeEl97Qo5RFNCBeN581YqciAarwgvKd4ilXnqaxfEebugNq6XFaBj9gZ0DirOGvXPp2fmxhqdB2pUyf2ymwWlQHXb6u1PBPQHlx3KIxT+De1QpqR4pK2EMMqistiL2b6v5cjG4YC2ZBDPy1or8LEnGs7EzN3QYudTxetT16cVa8ccuL5NwU3J+W/VNPoWFUkPPRsLcA/tu/V4+rpo4NHDXty5z+bsYvczRxVZy8JhmMTMyQvjWKGSVtipo7mDs2jkFpJyhvkTe8/Q5cgNTGAMTz/CFSgF98ATb8URfvT6V0ksd0Rx/ZHg8xwujfrZBFciJO/QbLSUvmKPnHubETA9JdC2Qv3035iB7Kvow+nR7u21ip5poWk9e/zcIgr4KJorZNhxIyJQUEKFmExWbIqFga7lqW1smZgEO3+tWUX0SxoNKM/6yHzEheYwquBwmpx37yWnctz7k1Wm+iA62W18LfUYAUAJtt5HQ8gox2VN2L1yk/MRGB2HmAGuyzVt9je+LsYOZBtrbvdho2kz9qLUgxf7RsZxmmg7sE8xZK5tY/y3FXwv0G4nOrtLBCG7wn3QGbHzxRumG68T/5an7NDXTy/t6i5p9T6bX4fJeJlLhYX1b1eQo9KTs9Aa4M7RESWMzK9g4VC8er7qcdFF45JjwuWqDSN6BWVvO6upamkxW9B8C/G0uHXeTY7o5jxTn8GiMXJg/6U9MMKG9cH9hZRDc9mp10PMl2fzRaqvR1ILhiMvZmYJJNf+Lxq4KGROnDEDuJ2EcF4UcP1BoXFZ1ORJqyiqksYKdnBCVfWoNo7mDBs9Nq1RwCjnC9d3y3iLCQugRTh2OsXu1Q9aRvyAt8DIVLEM2m+Ld6yRja4jcm180/hkjhe0zXmaZ8EGA7SLVMI9vTBJnwymUszDyyzt0uQm+7gFxW5t16ISGrFRup/NucTvL71fhAAPdj7eh/dUGQ/A4TAnvFavBcRHFUCsXXaQbsFEnhTo88ELY5Vxz0Su9+p07sfrcxp39iZ9/7HNnVPVpHvgmt4DrKt4FxbjocRsLhJirGJPDM2nnaZEZUhPSzyyiBIBzw7P1BI5Sf3Xl9od8xWjR2beJf7Syk2uYhma3vq4jOQzWZcWbsNvz3Va2lv77i2c6WerSmPjvr1//FEs6Ao4Aej3HAI2/Y8AX7OlJDvoi1+rRLXyP4RKrneQ5x3OVrFr4Ify0AQc+nktww0BEg2NsQ0uw/fuxIv2ZfbDkrjatW865YttLBxRnYw0Z3C58Z6GJUfOXIsxKOX5n/3EQorICRoAcIV0vToMpwoLgEqQ+S6QPdY0QGaxc7NXARQShIVqQHBvraXihkwIz3jp2aizmJ6yhtxmWKnlbfp8OiSnFrIKNoWdoRfXRFnEyp4fbkIxajDq2LKlwQNIr4gciFurt+uku7TSKgL2Tn/BXmVbvcBrpjYJR1v64HSn/UCOyMClyz3eo3JF2biupMSkttHNGNMVnnIqT4Yo2a3GmEF/czpWScStiV0YkkqAneyYHUblTGT6r4z7TKXhTwXbfzwpn+5/wo+D69K2d1SHsSPgHXwYapwQBcw25pqN9Jr8OooiDV7bPhb5r+1KCdryJAmuwvclYpkNmN3l6Pu4HwcBhVvf7SzPz20nwo/FSjGOtX9SC8ZYtMiM6bbFBRrRaQR+XlPF6ceI8+Yd0U+3+lMYeC9gQ8Ya2NJ+5mnQY1EVVydrsDS3dbz54OkI5ytQEvv8XCMH8kZI4AqMD3b7W+rmIgRzvcCWPgPunWoRIBuvinTLSCA7RBpn3hvAhHPnE05Ho46YfufXY70YT1B3vzlnpr9FM1/rT7Jo8qpEYdxN5h1+qUn3hw2uKqHVLauDM0xGbZTkLYqMicPlpJNM+AUHw9+IMJx4gIg+wj25xluWhRYr4J6akB0A5FLfcNpMTqeHZ0cWCCzsfWh1XBmN6reXls3r+W3D+ZZzQ0aSO7eO/NTpI9mAwX0qVgAnlsDhYJNnyMdk6Hpz1C01VULe+dXg0EFFy6JLFnVI+TOXkACsdeUDmFFWFNq/SMVENBsMxhxpf6riDSFaoJjH9ehs6U/lz+SrOT0+iPuIk+TrgcAkODop8iK9D3HodyrqXxC1IMCeH1fOECJAEl4dVj71QBKLX35As37PtbrLQ79uEpevQ0rbtaFcYEAc5pS6E3pboEP/K8wgQqZjCla0i5Yuibmk5LwUGVelEk/1zTTWCrW+Y0VhwlZa5AVDcfKGpSIY3A55O60QK9JqPnJDD+PYQKcjKk6qc4eE3hQq6ysilXPQLyRhsbz7ERHIvP6M+VM9Llxr8cbm+80kYWOzXMvqfHMeGVaHM/0bCAh+DoaCpKkVOpogiTyPYut+yvSQQMcEwztWH4VRAyNTQduSNjw6+Mm4jmEL6GuDiofxPmSL9dhte3qNBUWb1b9IAAA=" alt="Accessories">
+                        <!-- <i class="fas fa-gem fa-3x"></i> -->
+                        <h5>Accessories</h5>
+                        <p>Jewelry, watches, bags, etc.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="category-card">
+                        <img src="https://thvnext.bing.com/th/id/OIP.-tgkptQEscJeD9NkmkQVHgHaE8?w=298&h=199&c=7&r=0&o=7&cb=ucfimg2&dpr=1.5&pid=1.7&rm=3&ucfimg=1" alt="Books">
+                        <!-- <i class="fas fa-book fa-3x"></i> -->
+                        <h5>Books</h5>
+                        <p>Textbooks, novels, notebooks, etc.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="category-card">
+                        <!-- <img src="https://via.placeholder.com/80x80/85c1e9/ffffff?text=❓" alt="Others"> -->
+                        <i class="fas fa-question-circle fa-3x"></i>
+                        <h5>Others</h5>
+                        <p>Any other items not listed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works-section">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <i class="fas fa-search fa-3x"></i>
+                        <h5>Search for Lost Items</h5>
+                        <p>Use our search tool to find items that match your description.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <i class="fas fa-plus-circle fa-3x"></i>
+                        <h5>Report Lost Items</h5>
+                        <p>Submit details about your lost item to notify others.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <i class="fas fa-check-circle fa-3x"></i>
+                        <h5>Report Found Items</h5>
+                        <p>If you find an item, report it so the owner can claim it.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <i class="fas fa-handshake fa-3x"></i>
+                        <h5>Get Reunited</h5>
+                        <p>Contact the finder or owner to reunite with your item.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Lost Items -->
+    <section class="featured-section">
+        <div class="container">
+            <h2>Featured Lost Items</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="OIP.jpeg" class="card-img-top" alt="Lost Item">
+                        <div class="card-body">
+                            <h5 class="card-title">Lost Wallet</h5>
+                            <p class="card-text">Black leather wallet found near the park.</p>
+                            <a href="#" class="btn btn-primary">Claim</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="lost-keys.jpg" class="card-img-top" alt="Lost Item">
+                        <div class="card-body">
+                            <h5 class="card-title">Lost Keys</h5>
+                            <p class="card-text">Set of house keys found in the library.</p>
+                            <a href="#" class="btn btn-primary">Claim</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="phone.jpg" class="card-img-top" alt="Lost Item">
+                        <div class="card-body">
+                            <h5 class="card-title">Lost Phone</h5>
+                            <p class="card-text">Smartphone found on the street.</p>
+                            <a href="#" class="btn btn-primary">Claim</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Updates Section -->
+    <section class="latest-updates-section">
+        <div class="container">
+            <h2 class="text-center">Latest Updates</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="update-card">
+                        <i class="fas fa-bell fa-3x"></i>
+                        <h5>New Feature: Advanced Search</h5>
+                        <p>We've added advanced search filters to help you find items faster.</p>
+                        <small class="text-muted">Posted on October 10, 2024</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="update-card">
+                        <i class="fas fa-users fa-3x"></i>
+                        <h5>Community Milestone</h5>
+                        <p>Over 1000 items have been reunited with their owners this month!</p>
+                        <small class="text-muted">Posted on October 8, 2024</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="update-card">
+                        <i class="fas fa-shield-alt fa-3x"></i>
+                        <h5>Security Enhancement</h5>
+                        <p>Improved security measures to protect user data and privacy.</p>
+                        <small class="text-muted">Posted on October 5, 2024</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="quick-links">
+        <div class="container">
+            <h2>Quick Actions</h2>
+            <a href="#" class="btn btn-primary"><i class="fas fa-plus"></i> Report Lost Item</a>
+            <a href="#" class="btn btn-success"><i class="fas fa-check"></i> Report Found Item</a>
+            <a href="contact.html" class="btn btn-info"><i class="fas fa-envelope"></i> Contact Us</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3">
+        <div class="container">
+            <p>
+                <a href="about.html" class="text-white">About Us</a> |
+                <a href="contact.html" class="text-white">Contact</a> |
+                <a href="#" class="text-white">Privacy Policy</a> |
+                <a href="#" class="text-white">Terms of Service</a>
+            </p>
+            <p>Follow us on:
+                <a href="#" class="text-white"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="text-white"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
